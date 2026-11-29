@@ -519,6 +519,53 @@ b.c-g{color:#2f855a}b.c-t{color:var(--teal)}b.c-y{color:#c98a1e}b.c-r{color:#c05
 body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
 .hero i.spk:nth-of-type(4){animation-duration:8s;animation-delay:-3.2s}
 .hero i.spk:nth-of-type(5){animation-duration:9.5s;animation-delay:-5.4s}
+
+/* ===== FLASHCARD ===== */
+.fkdeck{max-width:720px;margin:0 auto}
+.fkhead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.fkhead>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.fkt{font-size:1rem}
+.fkfil{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.fkchip{font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;transition:all .2s ease}
+.fkchip:hover{border-color:var(--teal);color:var(--teal)}
+.fkchip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.fkcard{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fkin{position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);min-height:300px}
+.fkcard.flip .fkin{transform:rotateY(180deg)}
+.fkface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:26px 22px 44px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--teal) 6%,var(--card)));box-shadow:0 10px 30px color-mix(in srgb,var(--teal) 13%,transparent)}
+.fkcard.kn .fkface{background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--ok) 9%,var(--card)));box-shadow:0 10px 30px color-mix(in srgb,var(--ok) 14%,transparent)}
+.fkback{transform:rotateY(180deg)}
+.fkbadge{position:absolute;top:14px;right:16px;font-size:.7rem;font-weight:800;letter-spacing:.3px;color:var(--mut);background:var(--sky);border-radius:999px;padding:4px 11px}
+.fkbadge.on{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.fkw{font-size:2.6rem;line-height:1.1;letter-spacing:-.5px;word-break:break-word}
+.fkp{font-size:.92rem;font-weight:800;color:var(--teal2);font-style:italic}
+.fkipa{font-size:1.15rem;color:var(--mut);letter-spacing:.3px}
+.fksp{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.fkacc{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;box-shadow:var(--sh);transition:all .2s ease}
+.fkacc:hover{border-color:var(--teal);color:var(--teal);box-shadow:var(--sh-h)}
+.fkacc.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.fkacc span{font-size:1.05rem;line-height:1}
+.fkhint{position:absolute;left:0;right:0;bottom:15px;font-style:normal;font-size:.76rem;color:var(--mut);padding:0 16px}
+.fkbw{font-size:.95rem;font-weight:700;color:var(--mut)}
+.fkbw em{font-style:italic;font-weight:600;color:var(--teal2)}
+.fkm{font-size:1.6rem;line-height:1.35;color:var(--teal);max-height:38vh;overflow:auto}
+.fke{margin:0;font-size:.95rem;font-style:italic;color:var(--mut);line-height:1.6;max-width:92%}
+.fknav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:9px;margin-top:14px}
+.fkn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;transition:all .2s ease}
+.fkn:hover:not(:disabled){border-color:var(--teal);color:var(--teal)}
+.fkn:disabled{opacity:.35;cursor:default}
+.fkno{font:inherit;font-size:.9rem;font-weight:800;cursor:pointer;border-radius:999px;padding:11px 22px;border:1px solid var(--line);background:var(--card);color:var(--mut);transition:all .2s ease;white-space:nowrap}
+.fkno.hot{background:var(--ok);border-color:var(--ok);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--ok) 28%,transparent)}
+.fkno:hover{filter:brightness(1.04)}
+.fkpos{text-align:center;font-size:.8rem;color:var(--mut);margin-top:10px}
+.fkpos b{color:var(--ink)}
+.fkdone{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 22px;box-shadow:var(--sh)}
+.fkdi{font-size:3rem;line-height:1}
+.fkdone h3{margin:8px 0 4px}
+.fkacts{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+@media(max-width:760px){.fkin{min-height:268px}.fkw{font-size:2.1rem}.fkm{font-size:1.35rem}
+.fknav{grid-template-columns:1fr 1fr;gap:8px}.fkno{grid-column:1/-1;order:-1;width:100%}
+.fkhint{font-size:.7rem}.fkacts .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -649,6 +696,8 @@ function upLevel(){const [v,a]=NAVC||["home"];const e=x=>x==null||x==="";
   if(v==="doc")return ["dc"];
   if(v==="voc"){if(e(a))return["home"];const s=String(a);
     return s.includes("-")?["voc",s.split("-")[0]]:["voc"]}
+  if(v==="fk"){if(e(a))return["voc"];const s=String(a);
+    return s.includes("-")?["fk",s.split("-")[0]]:["fk"]}
   return ["home"]}
 function goBack(){const p=upLevel();noPush=true;go(p[0],p[1],p[2])}
 function go(v,a,b){if(typeof inExam==="function"&&inExam())return askLeave(()=>{endExam();go(v,a,b)});endExam();if(noPush)noPush=false;else if(NAVC&&!(NAVC[0]===v&&NAVC[1]===a&&NAVC[2]===b)){NAVH.push(NAVC);if(NAVH.length>40)NAVH.shift()}NAVC=[v,a,b];if(v!=="doc")base=v;document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.dataset.v===base));scrollTo(0,0);V[v](a,b);accLabel()}
@@ -894,23 +943,25 @@ const enVoices=()=>VOICES.filter(v=>/^en([-_]|$)/i.test(v.lang||""));
 const GOODV=/natural|neural|online|google|aria|sonia|libby|jenny|samantha|serena|karen|zira|hazel|emma|amy|joanna|salli|moira|tessa|enhanced|premium/i;
 const FEM=/female|aria|sonia|libby|jenny|samantha|serena|karen|zira|hazel|emma|amy|joanna|salli|moira|tessa|susan|catherine/i;
 const sayTxt=s=>String(s||"").replace(/<[^>]+>/g,"").replace(/[{}]/g,"").replace(/\s*\([^)]*\)\s*/g," ").split(/[\/;\n]|,\s/)[0].replace(/\s+/g," ").trim();
-function pickVoice(){const E=enVoices();if(!E.length)return null;
-  const byN=DB.get("voice","");if(byN){const f=E.find(v=>v.name===byN);if(f)return f}
-  const want=DB.get("acc","en-US"),L=v=>(v.lang||"").replace("_","-");
-  const TOP=/^(samantha|ava|allison|susan|zoe|nicky|aria|jenny|michelle|google us english|microsoft aria|microsoft jenny)/i;
+function pickVoice(acc){const E=enVoices();if(!E.length)return null;
+  const byN=acc?"":DB.get("voice","");if(byN){const f=E.find(v=>v.name===byN);if(f)return f}
+  const want=acc||DB.get("acc","en-US"),L=v=>(v.lang||"").replace("_","-");
+  const TOP=acc==="en-GB"
+    ?/^(daniel|kate|serena|oliver|libby|sonia|george|arthur|google uk english|microsoft libby|microsoft sonia|microsoft ryan)/i
+    :/^(samantha|ava|allison|susan|zoe|nicky|aria|jenny|michelle|google us english|microsoft aria|microsoft jenny)/i;
   const best=a=>!a.length?null:(a.find(v=>TOP.test(v.name))||a.find(v=>GOODV.test(v.name)&&FEM.test(v.name))||a.find(v=>FEM.test(v.name))||a.find(v=>GOODV.test(v.name))||a[0]);
   return best(E.filter(v=>L(v)===want))||best(E.filter(v=>L(v).slice(0,2)===want.slice(0,2)))||best(E)}
-function say(t,el){
+function say(t,el,acc){
   if(!("speechSynthesis" in window))return toast("Trình duyệt này chưa hỗ trợ đọc tự động");
   const txt=sayTxt(t); if(!txt)return;
   try{speechSynthesis.cancel()}catch(e){}
   const run=(tries)=>{
     loadVoices();
-    const v=pickVoice();
+    const v=pickVoice(acc);
     if(!v&&tries>0)return setTimeout(()=>run(tries-1),150);
     if(!v)return toast("Máy chưa cài giọng đọc tiếng Anh. Trên MacBook: Cài đặt hệ thống → Trợ năng → Nội dung đọc → Giọng nói hệ thống → Quản lý giọng nói → tải một giọng English (US) như Samantha.");
     const u=new SpeechSynthesisUtterance(txt);
-    u.voice=v; u.lang=v.lang||DB.get("acc","en-US");
+    u.voice=v; u.lang=v.lang||acc||DB.get("acc","en-US");
     u.rate=+DB.get("rate",.9)||.9; u.pitch=+DB.get("pitch",1.05)||1.05; u.volume=1;
     if(el){el.classList.add("on");const off=()=>el.classList.remove("on");u.onend=off;u.onerror=off;setTimeout(off,8000)}
     try{speechSynthesis.speak(u)}catch(e){toast("Không phát được âm thanh trên thiết bị này")}};
@@ -952,6 +1003,132 @@ function V_fill(g,u){
       <button class="chip" onclick="fCheck(${id})">Kiểm tra</button></div>
       <div class="fans">✔ Đáp án: ${esc(q.k||"")}</div></div>`}).join("")).join("");
 }
+
+/* ================= FLASHCARD ÔN TẬP ================= */
+let FK=null;
+const fkPosK=(g,u)=>"fkp"+g+"-"+u;
+function fkWords(g,u,ft){
+  const D=VOC[g]||{},d=wDone(g),out=[];
+  (u==="all"?Object.keys(D):[u]).forEach(k=>(D[k].words||[]).forEach((w,i)=>{
+    const F=wForms(w),nm=F[0]?F[0].n:wName(w.w); if(!nm)return;
+    const known=!!d[wKey(k,i)];
+    if(ft==="new"&&known)return; if(ft==="done"&&!known)return;
+    out.push({k,i,nm,p:(F[0]&&F[0].p)||posOf(w),ipa:String(w.ipa||"").split(/\n/)[0].trim(),m:mClean(w.m),e:w.e||"",known})}));
+  return out}
+const fkStat=(g,u)=>{const a=fkWords(g,u,"all");return {n:a.length,d:a.filter(x=>x.known).length}};
+function fkOpen(g,u,ft){
+  const list=fkWords(g,u,ft||"all");
+  if(!list.length)return toast(ft==="new"?"Em đã thuộc hết các từ rồi!":"Chưa có từ nào trong mục này");
+  let i=0; if(!ft||ft==="all"){const s=+UDB.get(fkPosK(g,u),0)||0; if(s>0&&s<list.length)i=s}
+  FK={g,u,ft:ft||"all",list,i,flip:false,done:false};
+  go("fk",g+"-"+u)}
+function fkSave(){if(FK&&FK.ft==="all")UDB.set(fkPosK(FK.g,FK.u),FK.i)}
+function fkFlip(){if(!FK||FK.done)return;FK.flip=!FK.flip;const c=$("#fkcard");if(c)c.classList.toggle("flip",FK.flip)}
+function fkGo(d){
+  if(!FK)return;
+  const n=FK.i+d;
+  if(n<0)return;
+  if(n>=FK.list.length){FK.done=true;FK.i=FK.list.length-1;fkSave();return fkPaint()}
+  FK.i=n;FK.flip=false;fkSave();fkPaint()}
+function fkKnow(v){
+  if(!FK)return;const c=FK.list[FK.i];if(!c)return;
+  const d=wDone(FK.g),k=wKey(c.k,c.i);
+  if(v)d[k]=1;else delete d[k];
+  UDB.set("v"+FK.g+"w",d);c.known=v;
+  if(v)return fkGo(1);
+  fkPaint()}
+function fkFilter(ft){if(!FK)return;fkOpen(FK.g,FK.u,ft)}
+function fkShuffle(){if(!FK)return;for(let i=FK.list.length-1;i>0;i--){const j=~~(Math.random()*(i+1));[FK.list[i],FK.list[j]]=[FK.list[j],FK.list[i]]}FK.i=0;FK.flip=false;FK.done=false;fkPaint();toast("Đã xáo trộn thứ tự thẻ")}
+function fkRestart(ft){if(!FK)return;UDB.set(fkPosK(FK.g,FK.u),0);fkOpen(FK.g,FK.u,ft)}
+const fkAcc=(t,a,lb,fl)=>`<button class="fkacc" onclick="event.stopPropagation();say(${JSON.stringify(t).replace(/"/g,"&quot;")},this,'${a}')"><span>${fl}</span>${lb}</button>`;
+function fkPaint(){
+  const box=$("#fkbox"); if(!box||!FK)return;
+  const st=fkStat(FK.g,FK.u),pc=st.n?Math.round(st.d/st.n*100):0;
+  const bar=$("#fkbar"); if(bar)bar.style.width=pc+"%";
+  const nm=$("#fknum"); if(nm)nm.textContent=st.d+"/"+st.n;
+  if(FK.done){
+    const left=st.n-st.d;
+    box.innerHTML=`<div class="fkdone"><div class="fkdi">${left?"💪":"🎉"}</div>
+      <h3>${left?"Hết lượt thẻ này rồi!":"Tuyệt vời, em đã thuộc hết!"}</h3>
+      <p class="muted">${FK.u==="all"?"Toàn bộ từ vựng lớp "+FK.g:"Unit "+FK.u+" — "+esc(VOC[FK.g][FK.u].title)}</p>
+      <div class="rsum"><span><b>${st.d}</b>đã thuộc</span><span><b>${left}</b>cần ôn lại</span><span><b>${pc}%</b>tiến độ</span></div>
+      <div class="fkacts">${FK.u!=="all"?`<button class="btn" onclick="vStart('${FK.g}','${FK.u}')">✏️ Làm bài tập ôn tập</button>`:`<button class="btn" onclick="go('voc','${FK.g}')">✏️ Chọn unit để làm bài tập</button>`}
+      ${left?`<button class="btn alt" onclick="fkRestart('new')">🔁 Ôn lại ${left} từ chưa thuộc</button>`:""}
+      <button class="btn alt" onclick="fkRestart('all')">↻ Ôn lại từ đầu</button>
+      <button class="btn alt" onclick="go('fk','${FK.g}')">📚 Chọn unit khác</button></div></div>`;
+    return}
+  const c=FK.list[FK.i],last=FK.i===FK.list.length-1;
+  box.innerHTML=`<div class="fkcard${FK.flip?" flip":""}${c.known?" kn":""}" id="fkcard" onclick="fkFlip()">
+    <div class="fkin">
+      <div class="fkface">
+        <span class="fkbadge${c.known?" on":""}">${c.known?"✓ đã thuộc":"đang ôn"}</span>
+        <b class="fkw">${esc(c.nm)}</b>
+        ${c.p?`<span class="fkp">${esc(c.p)}</span>`:""}
+        ${c.ipa?`<span class="fkipa">${esc(c.ipa)}</span>`:""}
+        <div class="fksp">${fkAcc(c.nm,"en-US","Anh–Mỹ","🇺🇸")}${fkAcc(c.nm,"en-GB","Anh–Anh","🇬🇧")}</div>
+        <i class="fkhint">Chạm thẻ (hoặc phím Space) để lật · ← → để chuyển</i>
+      </div>
+      <div class="fkface fkback">
+        <span class="fkbw">${esc(c.nm)}${c.p?` <em>${esc(c.p)}</em>`:""}</span>
+        <b class="fkm">${nl(c.m)}</b>
+        ${c.e?`<p class="fke">${esc(c.e)}</p>`:""}
+        <i class="fkhint">Chạm để lật lại</i>
+      </div>
+    </div></div>
+  <div class="fknav">
+    <button class="fkn" onclick="fkGo(-1)" ${FK.i?"":"disabled"}>←<span>Trước</span></button>
+    <button class="fkno${c.known?"":" hot"}" onclick="fkKnow(${c.known?"false":"true"})">${c.known?"↻ Chưa thuộc, ôn lại":"✓ Đã thuộc"}</button>
+    <button class="fkn" onclick="fkGo(1)">${last?"Kết thúc":"Sau"}<span>→</span></button>
+  </div>
+  <div class="fkpos">Thẻ <b>${FK.i+1}</b> / ${FK.list.length}${FK.ft!=="all"?` · ${FK.ft==="new"?"chỉ từ chưa thuộc":"chỉ từ đã thuộc"}`:""}</div>`}
+function V_fk(a){
+  if(a===undefined){
+    app.innerHTML=crumb(`<a onclick="go('voc')">Từ vựng</a> › Flashcard`)+
+    `<div class="banner sm"><h2>🎴 FLASHCARD ÔN TỪ VỰNG</h2><p class="muted">Lật thẻ để nhớ nghĩa, nghe phát âm Anh–Mỹ và Anh–Anh, đánh dấu từ đã thuộc. Tiến độ được lưu lại, lần sau vào học tiếp từ chỗ đang dở.</p></div>
+     <div class="three">${["10","11","12"].map(g=>{const m=VMETA[g];
+       if(!m.on||!VOC[g])return `<button class="gc" onclick="toast('Từ vựng lớp ${g} sẽ được cập nhật sau nhé!')"><div class="gi">${m.ic}</div><b>${m.t}</b><small>Đang biên soạn…</small></button>`;
+       const s=fkStat(g,"all"),pc=s.n?Math.round(s.d/s.n*100):0;
+       return `<button class="gc" onclick="go('fk','${g}')"><div class="gi">${m.ic}</div><b>${m.t}</b>
+         <small>${s.n} thẻ • đã thuộc ${s.d}</small><div class="gline"><i style="width:${pc}%"></i></div></button>`}).join("")}</div>`;
+    return}
+  const [g,u]=String(a).split("-");
+  if(!VOC[g])return go("fk");
+  if(u===undefined){
+    const D=VOC[g],all=fkStat(g,"all"),pc=all.n?Math.round(all.d/all.n*100):0;
+    app.innerHTML=crumb(`<a onclick="go('voc')">Từ vựng</a> › <a onclick="go('fk')">Flashcard</a> › Lớp ${g}`)+
+    `<div class="np-head"><div class="np-ic">🎴</div><div><h2 class="t">Flashcard từ vựng lớp ${g}</h2>
+      <div class="uchips"><span>🗂️ ${Object.keys(D).length} unit</span><span>🎴 ${all.n} thẻ</span><span>✓ Đã thuộc ${all.d}</span></div>
+      <div class="gprog"><i style="width:${pc}%"></i></div><span class="muted">Tiến độ chung <b>${pc}%</b></span></div></div>
+     <button class="allcard" onclick="fkOpen('${g}','all')"><div class="aci">🎴</div><div class="act"><b>Ôn toàn bộ ${all.n} thẻ của lớp ${g}</b><span>Trộn chung tất cả unit — hợp khi ôn trước kiểm tra học kì</span></div><span class="acgo">Bắt đầu →</span></button>
+     ${all.n-all.d?`<button class="allcard" onclick="fkOpen('${g}','all','new')"><div class="aci">🔁</div><div class="act"><b>Chỉ ôn ${all.n-all.d} từ chưa thuộc</b><span>Bỏ qua những từ em đã đánh dấu thuộc, học nhanh hơn</span></div><span class="acgo">Ôn ngay →</span></button>`:""}
+     <div class="sec">Ôn theo từng unit</div><div class="ggrid">`+
+     Object.keys(D).map(k=>{const s=fkStat(g,k),pc=s.n?Math.round(s.d/s.n*100):0,pos=+UDB.get(fkPosK(g,k),0)||0;
+       return `<button class="gtile${s.n&&s.d===s.n?" full":""}" onclick="fkOpen('${g}','${k}')">
+        <span class="gno">🎴 UNIT ${k}</span><b class="utt">${esc(D[k].title)}</b>
+        <div class="gline"><i style="width:${pc}%"></i></div>
+        <div class="gfoot"><span>${s.n} thẻ</span><span class="gst${s.d?" on":""}">${s.d?`Thuộc ${s.d}/${s.n}`:"Chưa ôn"}${pos&&s.d<s.n?" • đang dở":""}</span></div></button>`}).join("")
+     +`</div><button class="btn alt" onclick="go('fk')">← Chọn lớp khác</button>`;
+    return}
+  if(!FK||FK.g!==g||FK.u!==u)return fkOpen(g,u);
+  const nm=FK.u==="all"?"Toàn bộ lớp "+g:"Unit "+u+" — "+VOC[g][u].title;
+  const st=fkStat(g,u),pc=st.n?Math.round(st.d/st.n*100):0;
+  const cnt=f=>fkWords(g,u,f).length;
+  app.innerHTML=crumb(`<a onclick="go('voc')">Từ vựng</a> › <a onclick="go('fk','${g}')">Flashcard lớp ${g}</a> › ${esc(FK.u==="all"?"Toàn bộ":"Unit "+u)}`)+
+  `<div class="fkdeck"><div class="fkhead"><div><b class="fkt">🎴 ${esc(nm)}</b>
+    <span class="muted">Đã thuộc <b id="fknum">${st.d}/${st.n}</b></span></div>
+    <div class="gprog"><i id="fkbar" style="width:${pc}%"></i></div></div>
+   <div class="fkfil"><button class="fkchip${FK.ft==="all"?" on":""}" onclick="fkFilter('all')">Tất cả (${st.n})</button>
+    <button class="fkchip${FK.ft==="new"?" on":""}" onclick="fkFilter('new')">Chưa thuộc (${cnt("new")})</button>
+    <button class="fkchip${FK.ft==="done"?" on":""}" onclick="fkFilter('done')">Đã thuộc (${cnt("done")})</button>
+    <button class="fkchip" onclick="fkShuffle()">🔀 Xáo trộn</button></div>
+   <div id="fkbox"></div></div>`;
+  fkPaint()}
+document.addEventListener("keydown",e=>{
+  if(!FK||!$("#fkcard")||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||""))return;
+  if(e.code==="Space"||e.key===" "){e.preventDefault();fkFlip()}
+  else if(e.key==="ArrowRight"){e.preventDefault();fkGo(1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();fkGo(-1)}});
+
 const V_voc=(a,b)=>{
   if(a===undefined){
     app.innerHTML=crumb(`<a onclick="go('dc')">Đề cương</a> › Từ vựng`)+
@@ -984,6 +1161,7 @@ const V_voc=(a,b)=>{
     app.innerHTML=crumb(`<a onclick="go('voc')">Từ vựng</a> › Lớp ${g}`)+
     `<div class="banner sm"><h2>${VMETA[g].ic} TỪ VỰNG TIẾNG ANH ${g} — GLOBAL SUCCESS</h2><p class="muted">10 unit • ${tw} từ • ${tq} câu trắc nghiệm. Học từ, đánh dấu từ đã thuộc rồi làm bài tập ngay trong từng unit.</p></div>
      <button class="allcard" onclick="go('voc','${g}-all')"><div class="aci">🗂️</div><div class="act"><b>Tổng hợp từ vựng cả ${Object.keys(D).length} unit</b><span>Tra nhanh ${tw} từ trong một bảng, có tìm kiếm và ẩn nghĩa để tự kiểm tra</span></div><span class="acgo">Mở bảng →</span></button>
+     <button class="allcard" onclick="go('fk','${g}')"><div class="aci">🎴</div><div class="act"><b>Flashcard ôn tập lớp ${g}</b><span>Lật thẻ nhớ nghĩa, nghe giọng Anh–Mỹ &amp; Anh–Anh, đánh dấu từ đã thuộc — tiến độ được lưu lại</span></div><span class="acgo">Ôn ngay →</span></button>
      <div class="sec">Các unit</div><div class="ggrid">`+
      Object.keys(D).map(k=>{const x=D[k],c=wCount(g,k),n=x.words.length,
        nq=x.ex.reduce((s,e)=>s+e.q.length,0),r=exAll(g,k),pc=n?Math.round(c/n*100):0;
@@ -1014,6 +1192,7 @@ const V_voc=(a,b)=>{
    <div class="np-tabs"><button class="${tab==="tu"?"on":""}" onclick="go('voc','${g}-${u}','tu')">📖 Từ vựng</button>
    ${coll.length?`<button class="${tab==="ct"?"on":""}" onclick="go('voc','${g}-${u}','ct')">${g==="10"?"🧩 Cấu trúc":"🧩 Cụm từ"} (${coll.length})</button>`:""}
    ${hasG?`<button class="${tab==="np"?"on":""}" onclick="go('voc','${g}-${u}','np')">📐 Ngữ pháp</button>`:""}
+   <button onclick="fkOpen('${g}','${u}')">🎴 Flashcard (${n} thẻ)</button>
    <button class="${tab==="bt"?"on":""}" onclick="go('voc','${g}-${u}','bt')">✏️ Bài tập (${x.ex.reduce((a,s)=>a+s.q.length,0)} câu)</button>
    ${nfill?`<button class="${tab==="tl"?"on":""}" onclick="go('voc','${g}-${u}','tl')">📝 Tự luyện (${nfill})</button>`:""}</div>`+
   (tab==="tu"
@@ -1066,6 +1245,7 @@ doc(k){
 ng(i,t){return V_ng(i,t)},
 gram(n){return V_gram(n)},
 voc(u,t){return V_voc(u,t)},
+fk(a){return V_fk(a)},
 cde(i){return V_cde(i)},
 road(){return V_road()},
 kt(g){

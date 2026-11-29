@@ -710,7 +710,8 @@ body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
   .md h3{font-size:1.02rem}
   .md .row{flex-wrap:wrap}
   .md .row>.btn{flex:1 1 100%}
-  .toast{left:12px;right:12px;bottom:12px;text-align:center}
+  .toast{left:12px;right:12px;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:none;
+    width:auto;max-width:none;text-align:center;font-size:.9rem;line-height:1.45;padding:12px 16px;border-radius:14px}
 }
 @media(max-width:760px){
   .xc{padding:13px}
@@ -883,7 +884,7 @@ const q50=q=>q&&q.length?Math.max(20,Math.round(q.length*1.25)):50;
 const VDN=[["De_01_23DeGhep", "Bộ vô đề"], ["De_02_23DeGhep", "Bộ vô đề"], ["De_03_23DeGhep", "Bộ vô đề"], ["De_04_23DeGhep", "Bộ vô đề"], ["De_05_23DeGhep", "Bộ vô đề"], ["De_06_23DeGhep", "Bộ vô đề"], ["De_07_23DeGhep", "Bộ vô đề"], ["De_08_23DeGhep", "Bộ vô đề"], ["De_09_23DeGhep", "Bộ vô đề"], ["De_10_23DeGhep", "Bộ vô đề"], ["De_11_SoGD_BinhDuong", "Sở GD Bình Dương"], ["De_12_VinhPhuc", "Vĩnh Phúc"], ["De_13_BacNinh1", "Bắc Ninh (đề 1)"], ["De_14_BacNinh2", "Bắc Ninh (đề 2)"], ["De_15_BacGiang", "Bắc Giang"], ["De_15_NamDinh", "Nam Định"], ["De_16_BacNinh", "Bắc Ninh"], ["De_17_HaiDuong", "Hải Dương (đề 1)"], ["De_18_HaiDuong", "Hải Dương (đề 2)"], ["De_19_DeMungXuan", "Đề mừng xuân"], ["De_20_DeThuNghiem", "Đề thử nghiệm"], ["De_21_NamChac8Diem_P1", "Ôn 8+ (P1)"], ["De_22_NamChac8Diem_P2", "Ôn 8+ (P2)"], ["De_23_NamChac8Diem_P3", "Ôn 8+ (P3)"]];
 const DHE={vd:VDN.map(([k,t],i)=>({id:"dh-vd-"+k,title:`Đề ${i+1} — ${t}`,min:q50(VD_Q[k]),tag:"Chuẩn form 2027",q:VD_Q[k]})).filter(x=>x.q&&x.q.length),kd:Object.keys(DH_Q).map(k=>({id:"dh-kd-"+k,title:"Đề khởi động số "+k,min:50,tag:"Chuẩn form 2027",q:DH_Q[k]})),nc:[],pt:[]};
 let selD=null;
-function pickDH(c,i){selD={c,i};V.thi(c);toast("Đã chọn đề. Bấm “Tôi đã hiểu & Bắt đầu làm bài”.")}
+function pickDH(c,i){selD={c,i};V.thi(c);toast(innerWidth<=760?"Đã chọn đề — lướt xuống để bắt đầu làm bài 👇":"Đã chọn đề. Bấm “Tôi đã hiểu & Bắt đầu làm bài”.")}
 function beginDH(){if(!selD)return toast("Hãy chọn một đề trước");startExam(DHE[selD.c][selD.i],true,true)}
 
 const CDE=[
@@ -996,7 +997,7 @@ function V_road(){
 }
 
 let sel=null;
-function pickExam(g,i){sel={g,i};V.kt(g);toast("Đã chọn đề. Bấm “Tôi đã hiểu & Bắt đầu làm bài”.")}
+function pickExam(g,i){sel={g,i};V.kt(g);toast(innerWidth<=760?"Đã chọn đề — lướt xuống để bắt đầu làm bài 👇":"Đã chọn đề. Bấm “Tôi đã hiểu & Bắt đầu làm bài”.")}
 function beginKt(){if(!sel)return toast("Hãy chọn một đề trước");startExam({...TESTS[sel.g][sel.i],id:`kt${sel.g}-${sel.i}`},true,true)}
 function hist(){const m=me(),r=results().filter(x=>x.u===m.u);modal(`<h3>Lịch sử làm bài</h3>${r.map(x=>`<p><b>${esc(x.title)}</b><br>${x.score}/10 | ${esc(x.time)}</p>`).join("")||'<p class="muted">Chưa làm bài nào.</p>'}<button class="btn" onclick="closeModal()">Đóng</button>`)}
 

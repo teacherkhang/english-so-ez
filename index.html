@@ -6,7 +6,7 @@
 <title>English So Ez | @teacherkhang</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#4a6fa8;--teal2:#7a9bd0;--blue:#5b8ac7;--sky:#eef2fa;--coral:#e07a5f;--ink:#26303d;--mut:#697587;--bg:#f6f8fc;--card:#fff;--line:#e2e8f2;--ok:#2f855a;--bad:#c05621;--fs:16px;--sh:0 4px 20px color-mix(in srgb,var(--teal) 18%,transparent);--sh-h:0 10px 26px color-mix(in srgb,var(--teal) 25%,transparent);--glow:0 4px 18px color-mix(in srgb,var(--teal) 25%,transparent);--glow-h:0 8px 24px color-mix(in srgb,var(--teal) 32%,transparent)}
+:root{--teal:#4a6fa8;--teal2:#7a9bd0;--blue:#5b8ac7;--sky:#eef2fa;--coral:#e07a5f;--coral-d:color-mix(in srgb,#e07a5f 66%,#3a180d);--teal-d:color-mix(in srgb,var(--teal) 74%,#0e141d);--ink:#26303d;--mut:#697587;--bg:#f6f8fc;--card:#fff;--line:#e2e8f2;--ok:#2f855a;--bad:#c05621;--fs:16px;--sh:0 4px 20px color-mix(in srgb,var(--teal) 18%,transparent);--sh-h:0 10px 26px color-mix(in srgb,var(--teal) 25%,transparent);--glow:0 4px 18px color-mix(in srgb,var(--teal) 25%,transparent);--glow-h:0 8px 24px color-mix(in srgb,var(--teal) 32%,transparent)}
 body[data-theme=bien]{--teal:#3a5f9f;--teal2:#7a95c9;--blue:#4f7ab5;--sky:#e9eff9;--coral:#d9843f}
 body[data-theme=tim]{--teal:#7667b0;--teal2:#a79ad4;--blue:#6a5ca3;--sky:#f1eefb;--coral:#d4789b}
 body[data-theme=hong]{--teal:#c4607a;--teal2:#e3a0b2;--blue:#a9526a;--sky:#fbecf0;--coral:#cf8a4e}
@@ -24,7 +24,9 @@ header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px
 .brand{cursor:pointer;display:flex;gap:8px;align-items:center;line-height:1.1}.logo{font-size:1.9rem}.brand b{font-size:1.3rem;font-weight:800;color:var(--blue)}.brand small{display:block;font-size:.7rem;color:var(--mut)}
 nav{display:flex;flex-wrap:wrap;gap:2px;flex:1}
 nav a{padding:8px 11px;border-radius:10px;font-weight:600;font-size:.92rem;cursor:pointer;color:var(--ink);border-bottom:3px solid transparent}
-nav a:hover{background:var(--sky)}nav a.on{background:var(--sky);border-bottom-color:var(--blue)}nav a:last-child{color:var(--coral)}
+nav a:hover{background:var(--sky)}nav a.on{background:var(--sky);color:var(--teal-d);border-bottom-color:var(--blue)}
+nav a.on:hover{background:color-mix(in srgb,var(--teal) 12%,var(--sky))}
+nav a:last-child.on{color:var(--coral-d);border-bottom-color:var(--coral)}nav a:last-child{color:var(--coral-d)}
 .right{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap}
 .chip{border:2px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:6px 10px;font-weight:600;font-size:.9rem}
 .chip.cta{background:#ffe6ec;border-color:#ffe6ec;color:#d6264f}
@@ -579,9 +581,16 @@ body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
   header #acc{max-width:118px;overflow:hidden;text-overflow:ellipsis}
   header nav{order:9;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0 -12px;padding:1px 12px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   header nav::-webkit-scrollbar{display:none}
-  header nav a{flex:none;white-space:nowrap;font-size:.81rem;font-weight:700;padding:7px 13px;border-radius:999px;background:var(--sky);color:var(--mut);border-bottom:0}
-  header nav a.on{background:var(--teal);color:#fff;border-bottom:0}
-  header nav a:hover{background:var(--sky)}
+  header nav a{flex:none;white-space:nowrap;font-size:.81rem;font-weight:700;padding:8px 14px;border-radius:999px;border-bottom:0;
+    background:var(--sky);color:var(--teal-d);border:1px solid color-mix(in srgb,var(--teal) 18%,transparent);
+    -webkit-tap-highlight-color:transparent;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+  header nav a:last-child{color:var(--coral-d);background:color-mix(in srgb,var(--coral) 12%,var(--card));border-color:color-mix(in srgb,var(--coral) 26%,transparent)}
+  header nav a:hover:not(.on),header nav a:active:not(.on),header nav a:focus:not(.on){background:color-mix(in srgb,var(--teal) 15%,var(--sky));color:var(--teal-d)}
+  header nav a:last-child:hover:not(.on),header nav a:last-child:active:not(.on){background:color-mix(in srgb,var(--coral) 22%,var(--card));color:var(--coral-d)}
+  header nav a.on,header nav a.on:hover,header nav a.on:active,header nav a.on:focus{
+    background:var(--teal-d);color:#fff;border-color:var(--teal-d);box-shadow:0 4px 12px color-mix(in srgb,var(--teal) 34%,transparent)}
+  header nav a:last-child.on,header nav a:last-child.on:hover,header nav a:last-child.on:active{
+    background:var(--coral-d);color:#fff;border-color:var(--coral-d);box-shadow:0 4px 12px color-mix(in srgb,var(--coral) 34%,transparent)}
   main{padding:12px 12px 26px}
   /* --- đường dẫn gọn 1 dòng --- */
   .crumb{display:block;width:100%;white-space:nowrap;overflow-x:auto;font-size:.79rem;padding:5px 10px;border-width:1px;border-radius:999px;margin-bottom:10px;scrollbar-width:none}

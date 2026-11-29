@@ -506,7 +506,19 @@ b.c-g{color:#2f855a}b.c-t{color:var(--teal)}b.c-y{color:#c98a1e}b.c-r{color:#c05
 .hs-a{grid-column:1/-1;justify-content:flex-start;padding-left:42px;flex-wrap:wrap}
 .xt-g{grid-template-columns:1fr}}
 
-.art,.aci,.nic,.ci,.di,.spk,.blob,.xt-i,.hs-b{animation:none!important;transform:none!important;transition:none!important}
+/* icon van dung yen tuyet doi */
+.art,.aci,.nic,.ci,.di,.xt-i,.hs-b{animation:none!important;transform:none!important;transition:none!important}
+/* chuyen dong nhe nhang cho cham tron & ngoi sao trang tri */
+@keyframes bdr{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-16px,12px,0) scale(1.07)}}
+@keyframes bdr2{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(14px,-14px,0) scale(.93)}}
+@keyframes twk{0%,100%{opacity:.22;transform:translateY(3px) scale(.82) rotate(-10deg)}50%{opacity:.95;transform:translateY(-8px) scale(1.14) rotate(14deg)}}
+.blob{animation:bdr 22s ease-in-out infinite;will-change:transform}
+.hero i.blob:nth-of-type(2){animation:bdr2 28s ease-in-out infinite}
+.spk{animation:twk 6.5s ease-in-out infinite;will-change:transform,opacity}
+/* dung hieu ung khi dang lam bai */
+body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
+.hero i.spk:nth-of-type(4){animation-duration:8s;animation-delay:-3.2s}
+.hero i.spk:nth-of-type(5){animation-duration:9.5s;animation-delay:-5.4s}
 </style>
 </head>
 <body>

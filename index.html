@@ -541,10 +541,8 @@ body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
 .fkp{font-size:.92rem;font-weight:800;color:var(--teal2);font-style:italic}
 .fkipa{font-size:1.15rem;color:var(--mut);letter-spacing:.3px}
 .fksp{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.fkacc{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;box-shadow:var(--sh);transition:all .2s ease}
-.fkacc:hover{border-color:var(--teal);color:var(--teal);box-shadow:var(--sh-h)}
-.fkacc.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.fkacc span{font-size:1.05rem;line-height:1}
+.fksp .spkb.big{font-size:1.5rem;padding:11px 18px;box-shadow:var(--sh)}
+.fksp .spkb.big:hover{box-shadow:var(--sh-h)}
 .fkhint{position:absolute;left:0;right:0;bottom:15px;font-style:normal;font-size:.76rem;color:var(--mut);padding:0 16px}
 .fkbw{font-size:.95rem;font-weight:700;color:var(--mut)}
 .fkbw em{font-style:italic;font-weight:600;color:var(--teal2)}
@@ -1040,7 +1038,6 @@ function fkKnow(v){
 function fkFilter(ft){if(!FK)return;fkOpen(FK.g,FK.u,ft)}
 function fkShuffle(){if(!FK)return;for(let i=FK.list.length-1;i>0;i--){const j=~~(Math.random()*(i+1));[FK.list[i],FK.list[j]]=[FK.list[j],FK.list[i]]}FK.i=0;FK.flip=false;FK.done=false;fkPaint();toast("Đã xáo trộn thứ tự thẻ")}
 function fkRestart(ft){if(!FK)return;UDB.set(fkPosK(FK.g,FK.u),0);fkOpen(FK.g,FK.u,ft)}
-const fkAcc=(t,a,lb,fl)=>`<button class="fkacc" onclick="event.stopPropagation();say(${JSON.stringify(t).replace(/"/g,"&quot;")},this,'${a}')"><span>${fl}</span>${lb}</button>`;
 function fkPaint(){
   const box=$("#fkbox"); if(!box||!FK)return;
   const st=fkStat(FK.g,FK.u),pc=st.n?Math.round(st.d/st.n*100):0;
@@ -1065,7 +1062,7 @@ function fkPaint(){
         <b class="fkw">${esc(c.nm)}</b>
         ${c.p?`<span class="fkp">${esc(c.p)}</span>`:""}
         ${c.ipa?`<span class="fkipa">${esc(c.ipa)}</span>`:""}
-        <div class="fksp">${fkAcc(c.nm,"en-US","Anh–Mỹ","🇺🇸")}${fkAcc(c.nm,"en-GB","Anh–Anh","🇬🇧")}</div>
+        <div class="fksp">${spk(c.nm,"big")}</div>
         <i class="fkhint">Chạm thẻ (hoặc phím Space) để lật · ← → để chuyển</i>
       </div>
       <div class="fkface fkback">
@@ -1084,7 +1081,7 @@ function fkPaint(){
 function V_fk(a){
   if(a===undefined){
     app.innerHTML=crumb(`<a onclick="go('voc')">Từ vựng</a> › Flashcard`)+
-    `<div class="banner sm"><h2>🎴 FLASHCARD ÔN TỪ VỰNG</h2><p class="muted">Lật thẻ để nhớ nghĩa, nghe phát âm Anh–Mỹ và Anh–Anh, đánh dấu từ đã thuộc. Tiến độ được lưu lại, lần sau vào học tiếp từ chỗ đang dở.</p></div>
+    `<div class="banner sm"><h2>🎴 FLASHCARD ÔN TỪ VỰNG</h2><p class="muted">Lật thẻ để nhớ nghĩa, bấm loa nghe phát âm, đánh dấu từ đã thuộc. Tiến độ được lưu lại, lần sau vào học tiếp từ chỗ đang dở.</p></div>
      <div class="three">${["10","11","12"].map(g=>{const m=VMETA[g];
        if(!m.on||!VOC[g])return `<button class="gc" onclick="toast('Từ vựng lớp ${g} sẽ được cập nhật sau nhé!')"><div class="gi">${m.ic}</div><b>${m.t}</b><small>Đang biên soạn…</small></button>`;
        const s=fkStat(g,"all"),pc=s.n?Math.round(s.d/s.n*100):0;
@@ -1161,7 +1158,7 @@ const V_voc=(a,b)=>{
     app.innerHTML=crumb(`<a onclick="go('voc')">Từ vựng</a> › Lớp ${g}`)+
     `<div class="banner sm"><h2>${VMETA[g].ic} TỪ VỰNG TIẾNG ANH ${g} — GLOBAL SUCCESS</h2><p class="muted">10 unit • ${tw} từ • ${tq} câu trắc nghiệm. Học từ, đánh dấu từ đã thuộc rồi làm bài tập ngay trong từng unit.</p></div>
      <button class="allcard" onclick="go('voc','${g}-all')"><div class="aci">🗂️</div><div class="act"><b>Tổng hợp từ vựng cả ${Object.keys(D).length} unit</b><span>Tra nhanh ${tw} từ trong một bảng, có tìm kiếm và ẩn nghĩa để tự kiểm tra</span></div><span class="acgo">Mở bảng →</span></button>
-     <button class="allcard" onclick="go('fk','${g}')"><div class="aci">🎴</div><div class="act"><b>Flashcard ôn tập lớp ${g}</b><span>Lật thẻ nhớ nghĩa, nghe giọng Anh–Mỹ &amp; Anh–Anh, đánh dấu từ đã thuộc — tiến độ được lưu lại</span></div><span class="acgo">Ôn ngay →</span></button>
+     <button class="allcard" onclick="go('fk','${g}')"><div class="aci">🎴</div><div class="act"><b>Flashcard ôn tập lớp ${g}</b><span>Lật thẻ nhớ nghĩa, bấm loa nghe phát âm, đánh dấu từ đã thuộc — tiến độ được lưu lại</span></div><span class="acgo">Ôn ngay →</span></button>
      <div class="sec">Các unit</div><div class="ggrid">`+
      Object.keys(D).map(k=>{const x=D[k],c=wCount(g,k),n=x.words.length,
        nq=x.ex.reduce((s,e)=>s+e.q.length,0),r=exAll(g,k),pc=n?Math.round(c/n*100):0;

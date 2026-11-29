@@ -569,7 +569,7 @@ body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
 
 /* ============ BỐ CỤC CHO ĐIỆN THOẠI (DẠNG DỌC) ============ */
 .bar{top:var(--hh,84px)}
-.qsec .qpass.stick{top:calc(var(--hh,84px) + 58px)}
+.qsec .qpass.stick{top:calc(var(--hh,84px) + var(--barh,58px))}
 @media(max-width:760px){
   /* --- thanh đầu trang: 1 hàng logo + nút, 1 hàng menu cuộn ngang --- */
   header{padding:7px 12px;gap:6px}
@@ -720,6 +720,17 @@ body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
   .fkfil{gap:6px}
   .fkchip{font-size:.75rem;padding:6px 11px}
 }
+
+@media(max-width:760px){
+  .bar{margin-bottom:12px;box-shadow:0 6px 16px color-mix(in srgb,var(--teal) 10%,transparent)}
+  .qsec .qpass.stick{border-radius:14px;padding:12px 14px;box-shadow:0 6px 16px color-mix(in srgb,var(--teal) 12%,transparent)}
+  .qsec{margin-bottom:16px}
+  .qsec .qpass.stick+.qlist{margin-top:12px}
+  .qlist .q{margin-bottom:12px}
+}
+/* che khe ho quanh thanh dong ho khi dinh */
+.bar{box-shadow:0 0 0 14px var(--bg),0 6px 16px color-mix(in srgb,var(--teal) 12%,transparent)}
+@media(max-width:760px){.bar{box-shadow:0 0 0 12px var(--bg),0 6px 14px color-mix(in srgb,var(--teal) 12%,transparent)}}
 </style>
 </head>
 <body>
@@ -853,8 +864,10 @@ function upLevel(){const [v,a]=NAVC||["home"];const e=x=>x==null||x==="";
   if(v==="fk"){if(e(a))return["voc"];const s=String(a);
     return s.includes("-")?["fk",s.split("-")[0]]:["fk"]}
   return ["home"]}
-function setHH(){const e=document.querySelector("header");
-  document.documentElement.style.setProperty("--hh",((e?e.offsetHeight:84)+6)+"px")}
+function setHH(){const e=document.querySelector("header"),b=document.querySelector(".bar");
+  const r=document.documentElement.style;
+  r.setProperty("--hh",((e?e.offsetHeight:84)+6)+"px");
+  r.setProperty("--barh",((b?b.offsetHeight:0)+(b?12:0))+"px")}
 addEventListener("resize",()=>{setHH();accLabel()});addEventListener("orientationchange",()=>setTimeout(setHH,200));
 function goBack(){const p=upLevel();noPush=true;go(p[0],p[1],p[2])}
 function go(v,a,b){if(typeof inExam==="function"&&inExam())return askLeave(()=>{endExam();go(v,a,b)});endExam();if(noPush)noPush=false;else if(NAVC&&!(NAVC[0]===v&&NAVC[1]===a&&NAVC[2]===b)){NAVH.push(NAVC);if(NAVH.length>40)NAVH.shift()}NAVC=[v,a,b];if(v!=="doc")base=v;setHH();document.querySelectorAll("nav a").forEach(x=>x.classList.toggle("on",x.dataset.v===base));scrollTo(0,0);V[v](a,b);accLabel()}
@@ -1611,7 +1624,7 @@ function runExam(ex,monitor){
   scrollTo(0,0); endExam(); closeModal();
   lastEx=ex; lastMon=!!monitor;
   const run=cur={ex,monitor:!!monitor,viol:[],total:ex.min*60,left:ex.min*60,last:0,done:false,t0:Date.now()};
-  document.body.classList.add("inx");setHH();
+  document.body.classList.add("inx");setTimeout(setHH,0);
   const nq=ex.q.length;
   app.innerHTML=`<div class="bar"><b>${esc(ex.title)}</b><span class="timer" id="tm"></span><span class="muted" id="pg"></span></div>
   <div id="qs">${qGroups(ex.q).map(gp=>`<section class="qsec">${gp.pass?`<div class="qpass stick">${passHtml(gp.pass,gp.items)}</div>`:""}<div class="qlist">${gp.items.map(i=>{const q=ex.q[i];return `<div class="q" id="q${i}"><p>Câu ${i+1}. ${q.q?nl(fmt(q.q)):"Chọn đáp án đúng:"}</p>${q.t==="f"?`<input class="fin" type="text" name="q${i}" autocomplete="off" spellcheck="false" placeholder="Nhập câu trả lời của em…">`:q.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}"> ${"ABCD"[j]}. ${fmt(o)}</label>`).join("")}</div>`}).join("")}</div></section>`).join("")}</div>

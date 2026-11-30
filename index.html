@@ -647,7 +647,7 @@ body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
   .q p{font-size:.94rem}
   .q .o{padding:11px 12px;font-size:.92rem;margin-top:7px}
   .qsec .qpass.stick{max-height:30vh;font-size:.87rem}
-  .subbar{gap:0;padding:9px 0 calc(9px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 97%,transparent)}
+  .subbar{gap:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 -10px 18px -6px color-mix(in srgb,var(--ink) 14%,transparent)}
   .subbar .muted{display:none}
   .subbar .btn{width:100%;font-size:1rem;padding:14px}
   /* --- hàng nút --- */
@@ -731,6 +731,14 @@ body:has(#sb) .blob,body:has(#sb) .spk{animation-play-state:paused}
 /* che khe ho quanh thanh dong ho khi dinh */
 .bar{box-shadow:0 0 0 14px var(--bg),0 6px 16px color-mix(in srgb,var(--teal) 12%,transparent)}
 @media(max-width:760px){.bar{box-shadow:0 0 0 12px var(--bg),0 6px 14px color-mix(in srgb,var(--teal) 12%,transparent)}}
+
+/* chua noi dung bi thanh Nop bai che */
+#qs{padding-bottom:12px}
+.subbar{background:var(--bg)}
+@media(max-width:760px){#qs{padding-bottom:18px}}
+.gosp{height:0}
+@media(max-width:760px){.gosp{height:30vh}
+  .warn,.warn+aside,aside:has(#go){scroll-margin-top:calc(var(--hh,84px) + 8px)}}
 </style>
 </head>
 <body>
@@ -840,7 +848,11 @@ const CARE = [
 
 const $=s=>document.querySelector(s),app=$("#app");
 const nl=t=>esc(t).replace(/\n/g,"<br>");
-const fmt=t=>esc(t).replace(/\{([^}]*)\}/g,"<u>$1</u>");
+const fmt=t=>esc(t).replace(/\{([^}]*)\}/g,"<u>$1</u>").replace(/&lt;u&gt;([\s\S]*?)&lt;\/u&gt;/gi,"<u>$1</u>");
+const qText=t=>{let s=String(t??"");
+  const m=s.match(/[.?!,:;”"’']\s*[a-f]\.\s/g);
+  if(m&&m.length>=2)s=s.replace(/([.?!,:;”"’'])\s*([a-f])\.\s*/g,"$1\n$2. ");
+  return fmt(s).replace(/\n/g,"<br>")};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const DB={get(k,d){try{return JSON.parse(localStorage.getItem("ese_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("ese_"+k,JSON.stringify(v))}catch(e){}}};
 let users=DB.get("users",[]);
@@ -897,7 +909,7 @@ const q50=q=>q&&q.length?Math.max(20,Math.round(q.length*1.25)):50;
 const VDN=[["De_01_23DeGhep", "Bộ vô đề"], ["De_02_23DeGhep", "Bộ vô đề"], ["De_03_23DeGhep", "Bộ vô đề"], ["De_04_23DeGhep", "Bộ vô đề"], ["De_05_23DeGhep", "Bộ vô đề"], ["De_06_23DeGhep", "Bộ vô đề"], ["De_07_23DeGhep", "Bộ vô đề"], ["De_08_23DeGhep", "Bộ vô đề"], ["De_09_23DeGhep", "Bộ vô đề"], ["De_10_23DeGhep", "Bộ vô đề"], ["De_11_SoGD_BinhDuong", "Sở GD Bình Dương"], ["De_12_VinhPhuc", "Vĩnh Phúc"], ["De_13_BacNinh1", "Bắc Ninh (đề 1)"], ["De_14_BacNinh2", "Bắc Ninh (đề 2)"], ["De_15_BacGiang", "Bắc Giang"], ["De_15_NamDinh", "Nam Định"], ["De_16_BacNinh", "Bắc Ninh"], ["De_17_HaiDuong", "Hải Dương (đề 1)"], ["De_18_HaiDuong", "Hải Dương (đề 2)"], ["De_19_DeMungXuan", "Đề mừng xuân"], ["De_20_DeThuNghiem", "Đề thử nghiệm"], ["De_21_NamChac8Diem_P1", "Ôn 8+ (P1)"], ["De_22_NamChac8Diem_P2", "Ôn 8+ (P2)"], ["De_23_NamChac8Diem_P3", "Ôn 8+ (P3)"]];
 const DHE={vd:VDN.map(([k,t],i)=>({id:"dh-vd-"+k,title:`Đề ${i+1} — ${t}`,min:q50(VD_Q[k]),tag:"Chuẩn form 2027",q:VD_Q[k]})).filter(x=>x.q&&x.q.length),kd:Object.keys(DH_Q).map(k=>({id:"dh-kd-"+k,title:"Đề khởi động số "+k,min:50,tag:"Chuẩn form 2027",q:DH_Q[k]})),nc:[],pt:[]};
 let selD=null;
-function pickDH(c,i){selD={c,i};V.thi(c);toast(innerWidth<=760?"Đã chọn đề — lướt xuống để bắt đầu làm bài 👇":"Đã chọn đề. Bấm “Tôi đã hiểu & Bắt đầu làm bài”.")}
+function pickDH(c,i){selD={c,i};V.thi(c);goStart()}
 function beginDH(){if(!selD)return toast("Hãy chọn một đề trước");startExam(DHE[selD.c][selD.i],true,true)}
 
 const CDE=[
@@ -1010,7 +1022,13 @@ function V_road(){
 }
 
 let sel=null;
-function pickExam(g,i){sel={g,i};V.kt(g);toast(innerWidth<=760?"Đã chọn đề — lướt xuống để bắt đầu làm bài 👇":"Đã chọn đề. Bấm “Tôi đã hiểu & Bắt đầu làm bài”.")}
+function pickExam(g,i){sel={g,i};V.kt(g);goStart()}
+function goStart(){
+  const sm=innerWidth<=760;
+  setTimeout(()=>{const g=document.getElementById("go");
+    const el=(sm&&g&&g.closest("aside"))||g||document.querySelector(".warn");
+    if(el)el.scrollIntoView({behavior:"smooth",block:sm?"start":"nearest"})},60);
+  toast(sm?"Đã chọn đề — bấm “Bắt đầu làm bài” ngay bên dưới 👇":"Đã chọn đề. Bấm “Tôi đã hiểu & Bắt đầu làm bài”.")}
 function beginKt(){if(!sel)return toast("Hãy chọn một đề trước");startExam({...TESTS[sel.g][sel.i],id:`kt${sel.g}-${sel.i}`},true,true)}
 function hist(){const m=me(),r=results().filter(x=>x.u===m.u);modal(`<h3>Lịch sử làm bài</h3>${r.map(x=>`<p><b>${esc(x.title)}</b><br>${x.score}/10 | ${esc(x.time)}</p>`).join("")||'<p class="muted">Chưa làm bài nào.</p>'}<button class="btn" onclick="closeModal()">Đóng</button>`)}
 
@@ -1101,6 +1119,31 @@ function wTick(g,u,i,el){const d=wDone(g),k=wKey(u,i);if(el.checked)d[k]=1;else 
 const wCount=(g,u)=>Object.keys(wDone(g)).filter(x=>x.startsWith(u+"|")).length;
 const exDone=(g,u,j)=>results().filter(r=>r.exam===`v${g}-${u}-${j}`&&me()&&r.u===me().u).slice(-1)[0];
 const exAll=(g,u)=>results().filter(r=>r.exam===`v${g}-${u}-all`&&me()&&r.u===me().u).slice(-1)[0];
+const PRONFIX={
+ "emission|issue|musical|sugar":["ss","ss","s","s"],
+ "damage|manner|value|talent":["a@2","a","a","a"],
+ "gratitude|human|education|value":"u",
+ "farmer|father|fat|far":"a",
+ "biology|biosphere|biodiversity|biogas":"o"};
+const lcsAll=a=>{if(!a.length)return"";const f=a[0].toLowerCase();let best="";
+  for(let i=0;i<f.length;i++)for(let j=i+1;j<=f.length;j++){const s=f.slice(i,j);
+    if(s.length<=best.length)continue;if(a.every(w=>w.toLowerCase().includes(s)))best=s}return best};
+function markPron(w,spec){
+  const m=String(spec).match(/^(.+?)(?:@(\d+))?$/); if(!m)return w;
+  const sub=m[1],nth=+(m[2]||1); const lw=w.toLowerCase(),ls=sub.toLowerCase();
+  let at=-1,from=0; for(let k=0;k<nth;k++){at=lw.indexOf(ls,from); if(at<0)return w; from=at+1}
+  return w.slice(0,at)+"{"+w.slice(at,at+sub.length)+"}"+w.slice(at+sub.length)}
+function prepPron(ex){
+  if(!ex||ex._pu)return ex; ex._pu=1; let cur="";
+  (ex.q||[]).forEach(q=>{ if(q.pass)cur=q.pass;
+    if(!/different sound|part underlined/i.test(String(cur).replace(/<[^>]+>/g,"")))return;
+    const o=q.o||[]; if(!o.length||o.some(s=>/[{}]/.test(String(s))))return;
+    const w=o.map(s=>String(s).replace(/^[A-D]\.\s*/,""));
+    const key=w.map(s=>s.toLowerCase()).join("|");
+    let spec=PRONFIX[key];
+    if(!spec){const L=lcsAll(w.map(s=>s.replace(/[^a-z]/gi,""))); if(!L)return; spec=L}
+    q.o=w.map((s,i)=>markPron(s,Array.isArray(spec)?spec[i]:spec))});
+  return ex}
 function vMerge(g,u){const out=[];(VOC[g][u].ex||[]).forEach(s=>s.q.forEach((q,i)=>
   out.push(i?q:Object.assign({},q,{pass:`<p class="ins">${esc(s.ins)}</p>`+(q.pass||"")}))));return out}
 const vMin=n=>Math.min(90,Math.max(10,Math.round(n*0.8)));
@@ -1427,7 +1470,7 @@ kt(g){
   <div class="sec">Danh sách đề kiểm tra Khối ${g}</div>${(()=>{const L=TESTS[g]||[],GR=[];L.forEach((x,i)=>{const k=x.grp||"";let e=GR.find(z=>z[0]===k);if(!e){e=[k,[]];GR.push(e)}e[1].push([x,i])});return GR.map(([k,it])=>{const fd=it[0][0].fold;const head=k?`<div class="grp"><b>${esc(k)}</b><span>${it.length} đề</span></div>`:"";
    const body=`<div class="two">${it.map(([x,i])=>`<div class="xc${sel&&sel.g===g&&sel.i===i?" on":""}"><b>${esc(x.title)}</b><p class="muted">Thời gian: ${x.min} phút • ${x.q.length} câu</p><span class="pill p-green">${esc(x.tag||"Đề kiểm tra")}</span><button class="btn blue sm" onclick="pickExam(${g},${i})">${sel&&sel.g===g&&sel.i===i?"Đã chọn ✓":"Chọn đề này"}</button></div>`).join("")}</div>`;
    return fd?`<details class="fold"><summary><b>${esc(k)}</b><span>${it.length} đề</span></summary>${body}</details>`:head+body}).join("")})()}</div>
-  <aside class="warnp"><div class="wi">⚠️</div><h3>CẢNH BÁO GIÁM SÁT LÀM BÀI</h3><span class="pill p-coral">(ANTI-CHEAT NOTICE)</span><p>Em hãy làm bài nghiêm túc như trong phòng thi: tập trung hoàn toàn vào bài làm, không mở tài liệu hay trang khác nhé!</p><ul><li>Không chuyển đổi tab hoặc rời trình duyệt</li><li>Tự bấm giờ, làm đúng thời gian quy định</li><li>Nộp bài để xem đáp án và lời giải chi tiết</li></ul><button class="btn wide" onclick="beginKt()">Tôi đã hiểu & Bắt đầu làm bài →</button></aside></div>`;
+  <aside class="warnp"><div class="wi">⚠️</div><h3>CẢNH BÁO GIÁM SÁT LÀM BÀI</h3><span class="pill p-coral">(ANTI-CHEAT NOTICE)</span><p>Em hãy làm bài nghiêm túc như trong phòng thi: tập trung hoàn toàn vào bài làm, không mở tài liệu hay trang khác nhé!</p><ul><li>Không chuyển đổi tab hoặc rời trình duyệt</li><li>Tự bấm giờ, làm đúng thời gian quy định</li><li>Nộp bài để xem đáp án và lời giải chi tiết</li></ul><button class="btn wide" id="go" onclick="beginKt()">Tôi đã hiểu & Bắt đầu làm bài →</button></aside><div class="gosp"></div></div>`;
 },
 thi(c){
   c=c||(selD&&selD.c)||"kd";
@@ -1439,7 +1482,7 @@ thi(c){
   ${L.length?`<p class="muted">${esc(M[4]||"")}</p><div class="dgrid">${L.map((x,i)=>`<div class="xc${selD&&selD.c===c&&selD.i===i?" on":""}"><span class="no">${String(i+1).padStart(2,"0")}</span><b>${esc(x.title)}</b><p class="muted">⏱ ${x.min} phút • ${x.q.length} câu</p><span class="pill p-green">${esc(x.tag||"Đề luyện")}</span><button class="btn blue sm" onclick="pickDH('${c}',${i})">${selD&&selD.c===c&&selD.i===i?"Đã chọn ✓":"Chọn đề này"}</button></div>`).join("")}</div>`
   :`<div class="box empt"><div class="ei">🗂️</div><h3 style="margin:10px 0 6px">Chặng “${esc(M[2])}” đang được chuẩn bị</h3><p class="muted" style="max-width:54ch;margin:0 auto">${esc(M[3])}. Thầy sẽ cập nhật bộ đề cho chặng này trong thời gian tới — các em luyện chắc chặng trước đã nhé!</p><button class="btn t" style="margin-top:14px" onclick="go('thi','kd')">🚀 Vào chặng Khởi động</button></div>`}
   </div>
-  <aside class="warnp"><div class="wi">⚠️</div><h3>CẢNH BÁO GIÁM SÁT LÀM BÀI</h3><span class="pill p-coral">(ANTI-CHEAT NOTICE)</span><p>Em hãy làm bài nghiêm túc như trong phòng thi: tập trung hoàn toàn vào bài làm, không mở tài liệu hay trang khác nhé!</p><ul><li>Không chuyển đổi tab hoặc rời trình duyệt</li><li>Tự bấm giờ, làm đúng thời gian quy định</li><li>Nộp bài để xem đáp án và lời giải chi tiết</li></ul><button class="btn wide" onclick="beginDH()">Tôi đã hiểu &amp; Bắt đầu làm bài →</button></aside></div>`;
+  <aside class="warnp"><div class="wi">⚠️</div><h3>CẢNH BÁO GIÁM SÁT LÀM BÀI</h3><span class="pill p-coral">(ANTI-CHEAT NOTICE)</span><p>Em hãy làm bài nghiêm túc như trong phòng thi: tập trung hoàn toàn vào bài làm, không mở tài liệu hay trang khác nhé!</p><ul><li>Không chuyển đổi tab hoặc rời trình duyệt</li><li>Tự bấm giờ, làm đúng thời gian quy định</li><li>Nộp bài để xem đáp án và lời giải chi tiết</li></ul><button class="btn wide" id="go" onclick="beginDH()">Tôi đã hiểu &amp; Bắt đầu làm bài →</button></aside><div class="gosp"></div></div>`;
 },
 acc(tab){
   const m=me();if(!m)return loginModal();
@@ -1623,11 +1666,12 @@ function fillBlank(i,t){const b=document.getElementById("blk"+i);if(!b)return;b.
 function runExam(ex,monitor){
   scrollTo(0,0); endExam(); closeModal();
   lastEx=ex; lastMon=!!monitor;
+  prepPron(ex);
   const run=cur={ex,monitor:!!monitor,viol:[],total:ex.min*60,left:ex.min*60,last:0,done:false,t0:Date.now()};
   document.body.classList.add("inx");setTimeout(setHH,0);
   const nq=ex.q.length;
   app.innerHTML=`<div class="bar"><b>${esc(ex.title)}</b><span class="timer" id="tm"></span><span class="muted" id="pg"></span></div>
-  <div id="qs">${qGroups(ex.q).map(gp=>`<section class="qsec">${gp.pass?`<div class="qpass stick">${passHtml(gp.pass,gp.items)}</div>`:""}<div class="qlist">${gp.items.map(i=>{const q=ex.q[i];return `<div class="q" id="q${i}"><p>Câu ${i+1}. ${q.q?nl(fmt(q.q)):"Chọn đáp án đúng:"}</p>${q.t==="f"?`<input class="fin" type="text" name="q${i}" autocomplete="off" spellcheck="false" placeholder="Nhập câu trả lời của em…">`:q.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}"> ${"ABCD"[j]}. ${fmt(o)}</label>`).join("")}</div>`}).join("")}</div></section>`).join("")}</div>
+  <div id="qs">${qGroups(ex.q).map(gp=>`<section class="qsec">${gp.pass?`<div class="qpass stick">${passHtml(gp.pass,gp.items)}</div>`:""}<div class="qlist">${gp.items.map(i=>{const q=ex.q[i];return `<div class="q" id="q${i}"><p>Câu ${i+1}. ${q.q?qText(q.q):"Chọn đáp án đúng:"}</p>${q.t==="f"?`<input class="fin" type="text" name="q${i}" autocomplete="off" spellcheck="false" placeholder="Nhập câu trả lời của em…">`:q.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}"> ${"ABCD"[j]}. ${fmt(o)}</label>`).join("")}</div>`}).join("")}</div></section>`).join("")}</div>
   <div class="subbar"><button class="btn" id="sb">Nộp bài</button><span class="muted">Em có thể nộp bài sớm — những câu bỏ trống sẽ được tính là chưa trả lời.</span></div>`;
   const val=i=>{const q=ex.q[i];if(q.t==="f"){const el=document.querySelector(`input[name=q${i}]`);return el?el.value.trim():""}
     const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1};
@@ -1724,14 +1768,14 @@ function showResult(ex,ans,rec,hist,rv){
       const tag=!v?'<span class="qtag t-bl">⚪ Bỏ trống</span>':(good?'<span class="qtag t-ok">✅ Trả lời đúng</span>':'<span class="qtag t-no">❌ Chưa khớp đáp án</span>');
       const long=String(q.k||"").split(" ").length>4;
       return `<div class="q qr ${cls}">${tag}${q.pass?`<details class="pdet"><summary>📄 Xem lại đề bài / đoạn văn của phần này</summary><div class="qpass">${q.pass}</div></details>`:""}
-      <p>Câu ${i+1}. ${q.q?nl(fmt(q.q)):"Điền vào chỗ trống:"}</p>
+      <p>Câu ${i+1}. ${q.q?qText(q.q):"Điền vào chỗ trống:"}</p>
       <div class="fans"><div class="fa"><span>Câu trả lời của em</span><b>${v?esc(v):"<i>(bỏ trống)</i>"}</b></div><div class="fa key"><span>Đáp án</span><b>${esc(q.k||"")}</b></div></div>
       ${!good&&v&&long?`<p class="fnote">📝 Nếu cách viết của em khác nhưng vẫn đúng nghĩa và đúng ngữ pháp thì vẫn được tính nhé — em đối chiếu lại với đáp án mẫu.</p>`:""}
       ${q.gt?`<div class="expl"><span class="gt">💡 ${/<[a-z/]/i.test(q.gt)?q.gt:fmt(q.gt)}</span></div>`:""}</div>`}
     const a=q.a, p=ans[i], cls=p<0?"blank":(p===a?"right":"wrong");
     const tag=p<0?'<span class="qtag t-bl">⚪ Bỏ trống</span>':(p===a?'<span class="qtag t-ok">✅ Chọn đúng</span>':'<span class="qtag t-no">❌ Chọn sai</span>');
     return `<div class="q qr ${cls}">${tag}${q.pass?`<details class="pdet"><summary>📄 Xem lại đề bài / đoạn văn của phần này</summary><div class="qpass">${q.pass}</div></details>`:""}
-    <p>Câu ${i+1}. ${q.q?nl(fmt(q.q)):"Chọn đáp án đúng:"}</p>
+    <p>Câu ${i+1}. ${q.q?qText(q.q):"Chọn đáp án đúng:"}</p>
     <div class="olist">${(p===a?[a]:q.o.map((_,j)=>j)).map(j=>`<div class="o ${j===a?"ok":""}${j===p&&p!==a?" bad":""}">${"ABCD"[j]}. ${fmt(q.o[j])}${j===a?' <b class="mk">← đáp án đúng</b>':(j===p&&p!==a?' <b class="mk">← em đã chọn</b>':"")}</div>`).join("")}</div>
     <div class="expl">${p===a?"":`<b>Đáp án đúng: ${"ABCD"[a]}.</b> ${fmt(q.o[a]||"")}${p<0?' <i>(em chưa chọn câu này)</i>':""}<br>`}<span class="gt">💡 ${giai(q,a,p)}</span></div></div>`;
   }).join("")+
